@@ -1,0 +1,20 @@
+<mat-card class="example-card mat-elevation-z4">
+  <mat-card-header>
+    <div mat-card-avatar class="example-header-image"></div>
+    <mat-card-title>{{book.title}}</mat-card-title>
+    <mat-card-subtitle>{{book.price | currency}}</mat-card-subtitle>
+  </mat-card-header>
+  <img class="img" mat-card-image [src]="book.imageUrl" alt="Photo of a Shiba Inu">
+  <mat-card-content>
+    <strong>Author : {{book.author}}</strong>
+    <p>
+      {{book.description}}
+    </p>
+    <u>Category </u> : <strong class="text-warning">{{book.category}}</strong>
+
+  </mat-card-content>
+  <mat-card-actions>
+    <button (click)="onEdit(book)" mat-button color="primary">EDIT</button>
+    <button (click)="onRemove(book.id)" mat-button color="warn">DELETE</button>
+  </mat-card-actions>
+</mat-card>

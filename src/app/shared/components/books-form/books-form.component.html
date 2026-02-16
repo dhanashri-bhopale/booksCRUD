@@ -1,0 +1,72 @@
+<div class="card mat-elevation-z4">
+    <div class="card-body">
+        <h2 class="text-warning">
+            {{isInEditMode ? 'Update Book' : 'Add Book'}}
+        </h2>
+        <form [formGroup]="bookForm" (ngSubmit)="onAddBook()">
+            <div class="form-group">
+                <label for="title">Title <sup class="text-danger">*</sup></label>
+                <input formControlName="title" type="text" class="form-control">
+                <strong class="text-danger" *ngIf="title.touched && title.hasError('required')">
+                    Title is an Required Field!!!
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description <sup class="text-danger">*</sup></label>
+                <input formControlName="description" type="text" class="form-control">
+                <strong class="text-danger" *ngIf="description.touched && description.hasError('required')">
+                    Description is an Required Field!!!
+                </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="author">Author <sup class="text-danger">*</sup></label>
+                <input formControlName="author" type="text" class="form-control">
+                <strong class="text-danger" *ngIf="author.touched && author.hasError('required')">
+                    Author is an Required Field!!!
+                </strong>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="category">Category <sup class="text-danger">*</sup></label>
+                        <input formControlName="category" type="text" class="form-control">
+
+                        <strong class="text-danger" *ngIf="category.touched && category.hasError('required')">
+                            Category is an Required Field!!!
+                        </strong>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="price">Price <sup class="text-danger">*</sup></label>
+                        <input formControlName="price" type="text" class="form-control">
+
+                        <strong class="text-danger" *ngIf="price.touched && price.hasError('required')">
+                            Price is an Required Field!!!
+                        </strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="imageUrl">Image Url <sup class="text-danger">*</sup></label>
+                <input formControlName="imageUrl" type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="imageUrl.touched && imageUrl.hasError('required')">
+                    Image Url is an Required Field!!!
+                </strong>
+            </div>
+            <button
+            *ngIf="!isInEditMode"
+            class="btn-block" mat-raised-button color="primary">Add Book</button>
+            <button
+            *ngIf="isInEditMode"
+            (click)="onUpdate()"
+            type="button"
+            class="btn-block" mat-raised-button color="accent">Update Book</button>
+        </form>
+    </div>
+</div>
